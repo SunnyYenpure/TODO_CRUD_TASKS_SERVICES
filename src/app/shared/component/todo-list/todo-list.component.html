@@ -1,0 +1,28 @@
+<ul class="list-group" *ngIf="todosarr.length>0; else Notodos">
+    <li class="list-group-item d-flex justify-content-between" *ngFor="let todo of todosarr">
+        <strong>
+            {{todo.todoitem}}
+        </strong>
+        <div>
+               <button
+               (click)="onedit(todo)"
+               mat-mini-fab color="primary" aria-label="Example icon button with a menu icon" class="mr-4">
+          <mat-icon>edit</mat-icon>
+        </button>
+            <!-- <button class="btn btn-sm btn-outline-primary mr-2">Edit</button> -->
+            <button 
+            (click)="onremovetodo(todo.todoId)"
+            mat-mini-fab color="warn" aria-label="Example icon button with a menu icon">
+          <mat-icon>delete</mat-icon>
+        </button>
+            <!-- <button class="btn btn-sm btn-outline-danger">Remove</button> -->
+        </div>
+    </li>
+</ul>
+
+
+<ng-template #Notodos>
+<p class="alert alert-info">
+    No Todos Here..!!! 
+</p>
+</ng-template>
