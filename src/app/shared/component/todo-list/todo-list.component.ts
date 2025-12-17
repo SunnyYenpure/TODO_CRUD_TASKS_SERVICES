@@ -24,11 +24,19 @@ export class TodoListComponent implements OnInit {
   }
 
   onremovetodo(id: string) {
+
+  const confirmDelete = confirm(
+    'Are you sure you want to delete this todo?'
+  );
+
+  if (confirmDelete) {
     console.log(id);
     this._todoservice.removetodo(id);
-    // this._snackbar.opensnackbar('Todo Added succesfully..!!')
-    this._snackbar.opensnackbar('todo remove succesfullyy..!!!');
+    this._snackbar.opensnackbar('Todo removed successfully..!!!');
   }
+
+}
+
 
   onedit(todo: Itodo) {
     console.log(todo);

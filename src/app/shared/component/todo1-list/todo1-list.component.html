@@ -1,21 +1,31 @@
-<ul class="list-group" *ngIf="todoarr.length>0;else NoTodos">
-    <li class="list-group-item d-flex justify-content-between" *ngFor="let todo1 of todoarr">
-        <strong>{{todo1.todoitem}}</strong>
-        <div>
-            <button
-            (click)="onedit(todo1)"
-            mat-raised-button color="primary" class="mr-4">Primary</button>
-            <!-- <button class="btn  btn-sm  btn-outline-primary mr-2">Edit</button> -->
-             <button
-             (click)="onremovetodo1(todo1.todoid)"
-             mat-raised-button color="accent">Remove</button>
-            <!-- <button class="btn  btn-sm btn-outline-danger">Remove</button> -->
-             
-          
-        </div>
-    </li>
+<ul class="list-group" *ngIf="todoarr.length > 0; else NoTodos">
+  <li
+    class="list-group-item d-flex justify-content-between"
+    *ngFor="let todo of todoarr"
+  >
+    <strong>{{ todo.todoitem }}</strong>
+
+    <div>
+      <button
+        mat-raised-button
+        color="primary"
+        class="mr-3"
+        (click)="onedit(todo)"
+      >
+        Edit
+      </button>
+
+      <button
+        mat-raised-button
+        color="accent"
+        (click)="onremovetodo1(todo.todoid)"
+      >
+        Remove
+      </button>
+    </div>
+  </li>
 </ul>
 
 <ng-template #NoTodos>
-<p class="alert alert-info">No Todos Here...!!!</p>
+  <p class="alert alert-info">No Todos Here...!!!</p>
 </ng-template>

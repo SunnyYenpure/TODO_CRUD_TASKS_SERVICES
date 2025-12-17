@@ -3,56 +3,57 @@ import { NgForm } from '@angular/forms';
 import { Todo4serviceService } from '../../services/todo4service.service';
 import { UuidService } from '../../services/uuid.service';
 import { SnackbarService } from '../../services/snackbar.service';
+import { Itodo4 } from '../../models/todos4';
 
 @Component({
   selector: 'app-todo4-form',
   templateUrl: './todo4-form.component.html',
-  styleUrls: ['./todo4-form.component.scss']
 })
 export class Todo4FormComponent implements OnInit {
-isEditMode = false;
-editTodoId!: string;
 
+  isEditMode = false;
 
-@ViewChild('todoform') todoform!:NgForm
-  constructor(private _todoserive:Todo4serviceService,
-    private _uuidservice:UuidService,
-    private _snackbar:SnackbarService
-  ) { }
+  @ViewChild('todoform') todoform!: NgForm;
+
+  constructor(
+    private _todoservice: Todo4serviceService,
+    private _uuidservice: UuidService,
+    private _snackbar: SnackbarService
+  ) {}
 
   ngOnInit(): void {
-    this._todoserive.edittodo$.subscribe(res=>{
-      console.log(res);
-      this.todoform.form.patchValue(res)
-      
-    })
+    this._todoservice.edittodo$.subscribe(res => {
+      this.isEditMode = true;
+      this.todoform.form.patchValue(res);
+    });
   }
 
-  ontodoadd3(){
-if(this.todoform.valid){
-  let obj={...this.todoform.value,todoid:this._uuidservice.uuid()}
-  this._todoserive.createtodo(obj)
-  this._snackbar.opensnackbar('Todo Added SuccesFully..!!')
-  this.todoform.reset()
-}
+  // ADD
+  ontodoadd3() {
+    if (this.todoform.valid) {
+      const obj: Itodo4 = {
+        ...this.todoform.value,
+        todoid: this._uuidservice.uuid(),
+      };
+
+      this._todoservice.createtodo(obj);
+      this._snackbar.opensnackbar('Todo Added Successfully');
+
+      this.todoform.reset();
+    }
   }
 
-  // update
+  // ✅ UPDATE
   ontodoupdate() {
-  if (this.todoform.valid) {
-
-    const updatedTodo = {
-      todoid: this.editTodoId,   // OLD ID
-      ...this.todoform.value    // NEW VALUE
+    const updatedTodo: Itodo4 = {
+      ...this.todoform.value,
+      todoid: this._todoservice.EDIT_ID,
     };
 
-    this._todoserive.updatetodo(updatedTodo);
+    this._todoservice.updatetodo(updatedTodo);
     this._snackbar.opensnackbar('Todo Updated Successfully');
 
-    this.todoform.reset();
     this.isEditMode = false;
+    this.todoform.reset();
   }
-}
-
-
 }

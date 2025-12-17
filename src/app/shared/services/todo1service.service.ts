@@ -3,53 +3,44 @@ import { Itodo1 } from '../models/todos1';
 import { of, Subject } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class Todo1serviceService {
-edittodo$:Subject<Itodo1>=new Subject
+  edittodo$: Subject<Itodo1> = new Subject<Itodo1>();
+  EDIT_ID!: string;
 
-todoarr:Array<Itodo1>=[
-  {
-    todoitem:'I-Phone',
-    todoid:'123',
-  },
-   {
-    todoitem:'Samsung',
-    todoid:'124',
-  },
-   {
-    todoitem:'Oppo',
-    todoid:'125',
-  },
-    {
-    todoitem:'Realme',
-    todoid:'126',
-  },
-]
+  todoarr: Array<Itodo1> = [
+    { todoitem: 'I-Phone', todoid: '123' },
+    { todoitem: 'Samsung', todoid: '124' },
+    { todoitem: 'Oppo', todoid: '125' },
+    { todoitem: 'Realme', todoid: '126' },
+  ];
 
-fetchtodo1(){
-  return of(this.todoarr)
-}
+  fetchtodo1() {
+    return of(this.todoarr);
+  }
 
-//addtodo 
-createtodo(todo1:Itodo1){
-  this.todoarr.unshift(todo1)
-}
+  // ADD
+  createtodo(todo: Itodo1) {
+    this.todoarr.unshift(todo);
+  }
 
-//remove functinality 
-removetodo(id:string){
-  let getindex=this.todoarr.findIndex(t=>t.todoid===id)
-  this.todoarr.splice(getindex,1)
-  console.log(this.todoarr);
-  
-}
+  // REMOVE
+  removetodo(id: string) {
+    let index = this.todoarr.findIndex(t => t.todoid === id);
+    if (index > -1) {
+      this.todoarr.splice(index, 1);
+    }
+  }
 
-// edit functionality
-onedit(todo:Itodo1){
-  console.log(todo);
-  
-}
+  // ✅ UPDATE
+  updatetodo(updatedTodo: Itodo1) {
+    let index = this.todoarr.findIndex(
+      t => t.todoid === updatedTodo.todoid
+    );
 
-
-  constructor() { }
+    if (index > -1) {
+      this.todoarr[index] = updatedTodo;
+    }
+  }
 }

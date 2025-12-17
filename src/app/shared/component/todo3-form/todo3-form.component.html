@@ -2,24 +2,36 @@
   <div class="card-body">
     <form #todoform="ngForm" (ngSubmit)="ontodoadd3()">
       <div class="form-group">
-        <label for="todoitem">Todo Item*</label>
-
+        <label>Todo Item*</label>
         <input
           type="text"
           class="form-control"
           required
           ngModel
           name="todoitem"
-          #todoitem="ngModel"
-          id="todoitem"
         />
       </div>
-      <div>
-          <!-- <button class="btn btn-block btn-sm btn-outline-primary">Add Todo</button> -->
-              <button
-              type="submit"
-              mat-stroked-button btn-block color="primary">Add Todo </button>
-      </div>
+
+      <button
+        *ngIf="!isInEditMode"
+        type="submit"
+        mat-stroked-button
+        color="primary"
+        class="btn-block"
+      >
+        Add Todo
+      </button>
+
+      <button
+        *ngIf="isInEditMode"
+        type="button"
+        mat-stroked-button
+        color="accent"
+        class="btn-block"
+        (click)="onTodoUpdate()"
+      >
+        Update Todo
+      </button>
     </form>
   </div>
 </div>

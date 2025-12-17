@@ -3,49 +3,47 @@ import { of, Subject } from 'rxjs';
 import { Itodo3 } from '../models/todos3';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class Todo3serviceService {
-edittodo$:Subject<Itodo3>=new Subject()
+  removetodo(id: string) {
+    throw new Error('Method not implemented.');
+  }
+  edittodo$: Subject<Itodo3> = new Subject<Itodo3>();
+  EDIT_ID!: string;
 
+  todoarr: Array<Itodo3> = [
+    { todoitem: 'Apple', todoid: '123' },
+    { todoitem: 'Banana', todoid: '124' },
+    { todoitem: 'Grapes', todoid: '125' },
+    { todoitem: 'Pineapple', todoid: '126' },
+  ];
 
-todoarr:Array<Itodo3>=[
-  {
-    todoitem:"Apple",
-    todoid:"123"
-  },
-   {
-    todoitem:"Banana",
-    todoid:"124"
-  },
-   {
-    todoitem:"grapes",
-    todoid:"125"
-  },
-   {
-    todoitem:"pineapple",
-    todoid:"126"
-  },
-]
+  fetchalltodods() {
+    return of(this.todoarr);
+  }
 
-fetchalltodods(){
-  return of(this.todoarr)
-}
+  // ADD
+  createtodo(todo: Itodo3) {
+    this.todoarr.unshift(todo);
+  }
 
+  // REMOVE
+  ontodoremove(id: string) {
+    let index = this.todoarr.findIndex(t => t.todoid === id);
+    if (index > -1) {
+      this.todoarr.splice(index, 1);
+    }
+  }
 
-// createfunctionality
+  // ✅ UPDATE
+  updatetodo(updatedTodo: Itodo3) {
+    let index = this.todoarr.findIndex(
+      t => t.todoid === updatedTodo.todoid
+    );
 
-createtodo(todo:Itodo3){
-  this.todoarr.unshift(todo)
-}
-
-// removefunctionali
-
-ontodoremove(id:string){
-let getindex=this.todoarr.findIndex(t=>t.todoid===id)
-this.todoarr.splice(getindex,1)
-console.log(this.todoarr);
-
-}
-  constructor() { }
+    if (index > -1) {
+      this.todoarr[index] = updatedTodo;
+    }
+  }
 }

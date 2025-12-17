@@ -1,38 +1,58 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Todo2serviceService } from '../../services/todo2service.service';
 import { NgForm } from '@angular/forms';
+import { Todo2serviceService } from '../../services/todo2service.service';
 import { UuidService } from '../../services/uuid.service';
 import { SnackbarService } from '../../services/snackbar.service';
+import { Itodo2 } from '../../models/todos2';
 
 @Component({
   selector: 'app-todo2-form',
   templateUrl: './todo2-form.component.html',
-  styleUrls: ['./todo2-form.component.scss']
 })
 export class Todo2FormComponent implements OnInit {
-// @ViewChild(todoform) todoform!:NgForm
-@ViewChild('todoform') todoform!: NgForm;
+  isInEditMode: boolean = false;
 
-  constructor(private _todoservice2:Todo2serviceService,
-    private _uuidservice:UuidService,
-    private _snackbar:SnackbarService
-  ) { }
+  @ViewChild('todoform') todoform!: NgForm;
+
+  constructor(
+    private _todoservice2: Todo2serviceService,
+    private _uuidservice: UuidService,
+    private _snackbar: SnackbarService
+  ) {}
 
   ngOnInit(): void {
-    this._todoservice2.edittodo$.subscribe(res=>{
-      console.log(res);
-      this.todoform.form.patchValue(res)
-      
-    })
+    this._todoservice2.edittodo$.subscribe(res => {
+      this.isInEditMode = true;
+      this.todoform.form.patchValue(res);
+    });
   }
-ontodoadd2(){
-if(this.todoform.valid){
-  let obj={...this.todoform.value,todoid:this._uuidservice.uuid()}
-  this._todoservice2.crratetodo(obj)
-  this._snackbar.opensnackbar('Todo Added Succesfullyy..!!')
-  this.todoform.reset()
-  console.log(obj);
-  
-}
-}
+
+  // ADD
+  ontodoadd2() {
+    if (this.todoform.valid) {
+      let obj: Itodo2 = {
+        ...this.todoform.value,
+        todoid: this._uuidservice.uuid(),
+      };
+
+      this._todoservice2.crratetodo(obj);
+      this._snackbar.opensnackbar('Todo Added Successfully');
+
+      this.todoform.reset();
+    }
+  }
+
+  // ✅ UPDATE
+  onTodoUpdate() {
+    let updatedObj: Itodo2 = {
+      ...this.todoform.value,
+      todoid: this._todoservice2.EDIT_ID,
+    };
+
+    this._todoservice2.updatetodo(updatedObj);
+    this._snackbar.opensnackbar('Todo Updated Successfully');
+
+    this.isInEditMode = false;
+    this.todoform.reset();
+  }
 }
